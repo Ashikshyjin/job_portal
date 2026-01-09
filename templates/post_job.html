@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+
+{% if session.get("role") in ["admin", "employer"] %}
+
+<h3>Post a Job</h3>
+
+<form method="post">
+    <input name="title" class="form-control mb-2" placeholder="Job Title" required>
+    <textarea name="description" class="form-control mb-2" placeholder="Description" required></textarea>
+    <input name="salary" class="form-control mb-2" placeholder="Salary">
+    <input name="location" class="form-control mb-2" placeholder="Location">
+    <input name="category" class="form-control mb-2" placeholder="Category">
+    <input name="company" class="form-control mb-2" placeholder="Company">
+
+    <button class="btn btn-success">Post Job</button>
+</form>
+
+{% else %}
+
+<div class="alert alert-danger">
+    ❌ You are not authorized to post jobs.
+</div>
+
+{% endif %}
+
+{% endblock %}

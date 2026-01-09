@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3>Available Jobs</h3>
+<h5>Login or Register to apply for the below given jobs</h5>
+
+{% for job in jobs %}
+<div class="card mb-3">
+    <div class="card-body">
+        <h5>{{ job.title }} - {{ job.company }}</h5>
+        <p>{{ job.description }}</p>
+        <p>
+            <b>Location:</b> {{ job.location }} |
+            <b>Salary:</b> {{ job.salary }}
+        </p>
+
+        {% if session.get("role") == "jobseeker" %}
+        <a href="/apply/{{ job.id }}" class="btn btn-success btn-sm">
+          Apply
+        </a>
+        {% endif %}
+
+    </div>
+</div>
+{% endfor %}
+
+{% endblock %}

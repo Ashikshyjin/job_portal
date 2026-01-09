@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3>Edit Job</h3>
+
+<form method="post">
+    <input name="title" class="form-control mb-2" value="{{ job.title }}" required>
+    <textarea name="description" class="form-control mb-2">{{ job.description }}</textarea>
+    <input name="salary" class="form-control mb-2" value="{{ job.salary }}">
+    <input name="location" class="form-control mb-2" value="{{ job.location }}">
+    <input name="category" class="form-control mb-2" value="{{ job.category }}">
+    <input name="company" class="form-control mb-2" value="{{ job.company }}">
+    <button class="btn btn-success">Update Job</button>
+</form>
+
+{% endblock %}
